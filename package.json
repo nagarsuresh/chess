@@ -1,0 +1,10 @@
+{
+  "name": "gambit-chess",
+  "version": "1.0.0",
+  "description": "Gambit: a beginner-friendly chess game with a built-in coach. Pure HTML5, CSS and JavaScript.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/engine.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}

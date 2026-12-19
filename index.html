@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gambit · Chess for Beginners</title>
+  <meta name="description" content="Play chess against Pip, a friendly beginner bot. Gambit coaches you as you play, with move feedback, hints, opening names and a full game review.">
+  <meta name="theme-color" content="#0f141b">
+  <meta property="og:title" content="Gambit · Chess for Beginners">
+  <meta property="og:description" content="A friendly chess game with a built-in coach. Play Pip, the beginner bot, right in your browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></symbol>
+      <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+      <symbol id="i-first" viewBox="0 0 24 24"><path d="m17 18-6-6 6-6M7 6v12"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-last" viewBox="0 0 24 24"><path d="m7 18 6-6-6-6M17 6v12"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+      <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Gambit home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><path d="M30 80C30.5 70 37 62 46.5 56.5C41 58.5 33.5 61.5 27.5 63C21 64.5 15.5 59 18.5 53L32.5 32.5C36.5 25.5 43.5 20.5 50 18.5L53 7.5L59.5 16.5C70.5 21.5 77.5 34 75.5 50C74.5 62 72.5 70 73 80Z"/><rect x="21" y="79" width="58" height="11" rx="3.5"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Gambit</span>
+          <span class="brand-tag">Chess for beginners</span>
+        </span>
+      </a>
+      <nav class="top-actions" aria-label="Game controls">
+        <button class="btn btn-primary" id="btnNew" type="button">
+          <svg class="ic"><use href="#i-plus"/></svg><span>New game</span>
+        </button>
+        <button class="icon-btn" id="btnSound" type="button" aria-label="Mute sounds" title="Sound (M)">
+          <svg class="ic"><use href="#i-sound"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" type="button" aria-label="Settings" title="Settings">
+          <svg class="ic"><use href="#i-sliders"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Chess board">
+        <div class="player-card" id="cardTop"></div>
+
+        <div class="board-row">
+          <div class="eval-bar" id="evalBar" title="Who's ahead? The coach's evaluation of the position.">
+            <div class="eval-fill" id="evalFill"></div>
+            <span class="eval-label" id="evalLabel">0.0</span>
+          </div>
+          <div class="board-frame">
+            <div class="board" id="board" role="grid" aria-label="Chess board">
+              <div class="squares" id="squares"></div>
+              <svg class="arrows" id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+              <div class="pieces" id="pieces"></div>
+              <div class="badges" id="badges" aria-hidden="true"></div>
+              <div class="promo" id="promo" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-card" id="cardBottom"></div>
+      </section>
+
+      <aside class="panel" aria-label="Game information">
+        <section class="card status-card">
+          <div class="status-row">
+            <span class="status-dot" id="statusDot"></span>
+            <h2 class="status-title" id="statusTitle">Your move</h2>
+          </div>
+          <p class="status-sub" id="statusSub">You play the white pieces.</p>
+          <div class="opening" id="opening">
+            <svg class="ic"><use href="#i-book"/></svg>
+            <span id="openingName">Starting position</span>
+          </div>
+        </section>
+
+        <section class="card coach-card" id="coachCard" data-tone="tip">
+          <div class="coach-head">
+            <span class="coach-chip"><svg class="ic"><use href="#i-sparkle"/></svg>Coach</span>
+            <span class="coach-title" id="coachTitle">Tip</span>
+          </div>
+          <p class="coach-text" id="coachText">Control the center with your pawns and develop your knights and bishops early.</p>
+        </section>
+
+        <section class="card moves-card">
+          <header class="moves-head">
+            <h3>Moves</h3>
+            <div class="nav" role="group" aria-label="Review moves">
+              <button class="nav-btn" id="navFirst" type="button" aria-label="First move" title="First (Home)"><svg class="ic"><use href="#i-first"/></svg></button>
+              <button class="nav-btn" id="navPrev" type="button" aria-label="Previous move" title="Previous (←)"><svg class="ic"><use href="#i-prev"/></svg></button>
+              <button class="nav-btn" id="navNext" type="button" aria-label="Next move" title="Next (→)"><svg class="ic"><use href="#i-next"/></svg></button>
+              <button class="nav-btn" id="navLast" type="button" aria-label="Latest move" title="Latest (End)"><svg class="ic"><use href="#i-last"/></svg></button>
+            </div>
+          </header>
+          <div class="moves" id="moves" aria-live="polite"></div>
+          <button class="review-banner" id="reviewBanner" type="button" hidden>
+            <span id="reviewText">Reviewing move 1</span>
+            <span class="review-cta">Back to game <svg class="ic"><use href="#i-play"/></svg></span>
+          </button>
+        </section>
+
+        <div class="actions">
+          <button class="action" id="btnUndo" type="button" title="Take back (U)">
+            <svg class="ic"><use href="#i-undo"/></svg><span>Undo</span>
+          </button>
+          <button class="action action-accent" id="btnHint" type="button" title="Hint (H)">
+            <svg class="ic"><use href="#i-bulb"/></svg><span>Hint</span>
+          </button>
+          <button class="action" id="btnFlip" type="button" title="Flip board (F)">
+            <svg class="ic"><use href="#i-flip"/></svg><span>Flip</span>
+          </button>
+          <button class="action" id="btnResign" type="button" title="Resign">
+            <svg class="ic"><use href="#i-flag"/></svg><span>Resign</span>
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span class="keys"><svg class="ic"><use href="#i-keyboard"/></svg>
+        <kbd>←</kbd><kbd>→</kbd> review · <kbd>H</kbd> hint · <kbd>U</kbd> undo · <kbd>F</kbd> flip · <kbd>N</kbd> new game</span>
+      <span class="made">Built with HTML5, CSS &amp; vanilla JavaScript</span>
+    </footer>
+  </div>
+
+  <!-- New game -->
+  <div class="modal" id="newGameModal" role="dialog" aria-modal="true" aria-labelledby="newGameTitle" hidden>
+    <div tabindex="-1" class="modal-card modal-new">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true" id="heroArt"></div>
+        <p class="eyebrow" id="newGameEyebrow">Welcome to Gambit</p>
+        <h2 id="newGameTitle">Play chess, learn as you go</h2>
+        <p class="lede" id="newGameLede">Your opponent is <strong>Pip</strong>, a friendly beginner bot. The coach rates your moves, warns you about loose pieces and gives hints whenever you need one.</p>
+      </div>
+      <p class="field-label">Choose your side</p>
+      <div class="side-picker" role="radiogroup" aria-label="Choose your side">
+        <button class="side" type="button" role="radio" data-side="w" aria-checked="true">
+          <span class="side-art" data-piece="K"></span><span class="side-name">White</span><span class="side-note">You move first</span>
+        </button>
+        <button class="side" type="button" role="radio" data-side="r" aria-checked="false">
+          <span class="side-art side-random"><span data-piece="K"></span><span data-piece="k"></span></span><span class="side-name">Random</span><span class="side-note">Toss a coin</span>
+        </button>
+        <button class="side" type="button" role="radio" data-side="b" aria-checked="false">
+          <span class="side-art" data-piece="k"></span><span class="side-name">Black</span><span class="side-note">Pip moves first</span>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-lg" type="button" id="btnStart"><svg class="ic"><use href="#i-play"/></svg>Start game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div tabindex="-1" class="modal-card modal-settings">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      <h2 id="settingsTitle">Settings</h2>
+      <p class="field-label">Board</p>
+      <div class="themes" id="themePicker"></div>
+      <p class="field-label">Appearance</p>
+      <div class="segmented" role="radiogroup" aria-label="Appearance" id="appearancePicker">
+        <button type="button" role="radio" data-appearance="dark">Dark</button>
+        <button type="button" role="radio" data-appearance="light">Light</button>
+      </div>
+      <p class="field-label">Coaching &amp; display</p>
+      <div class="toggles" id="toggles"></div>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div class="modal" id="overModal" role="dialog" aria-modal="true" aria-labelledby="overTitle" hidden>
+    <div tabindex="-1" class="modal-card modal-over">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="over-icon" id="overIcon"><svg class="ic"><use href="#i-trophy"/></svg></div>
+      <h2 id="overTitle">You win!</h2>
+      <p class="lede" id="overSub">Checkmate in 24 moves.</p>
+      <div class="stats" id="overStats"></div>
+      <div class="breakdown" id="overBreakdown"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="btnReview">Review game</button>
+        <button class="btn btn-primary" type="button" id="btnRematch"><svg class="ic"><use href="#i-play"/></svg>Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm -->
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div tabindex="-1" class="modal-card modal-confirm">
+      <h2 id="confirmTitle">Resign this game?</h2>
+      <p class="lede" id="confirmText">Pip will be awfully pleased with itself.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close>Keep playing</button>
+        <button class="btn btn-danger" type="button" id="confirmOk">Resign</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/pieces.js"></script>
+  <script src="js/openings.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
