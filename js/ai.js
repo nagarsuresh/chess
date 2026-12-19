@@ -208,6 +208,25 @@
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
   /**
+   * Opening "manners" a beginner is taught: develop, castle, don't retreat, don't rush the queen.
+   * Gives Pip a recognisable, human style without making it tactically stronger.
+   */
+  function style(g, m) {
+    if (g.fullmove > 12) return 0;
+    var t = m.piece.toLowerCase(), white = m.piece === m.piece.toUpperCase();
+    var back = white ? 7 : 0, fromRow = m.from >> 3, toRow = m.to >> 3, bonus = 0;
+    if (m.flag === 'k' || m.flag === 'q') return 35;
+    if (t === 'n' || t === 'b') {
+      if (fromRow === back && toRow !== back) bonus += 25;
+      if (toRow === back) bonus -= 35;
+    }
+    if (t === 'q' && g.fullmove < 7 && !m.captured) bonus -= 20;
+    if (t === 'k') bonus -= 30;
+    if (t === 'p' && ((m.to & 7) === 3 || (m.to & 7) === 4) && g.fullmove < 5) bonus += 12;
+    return bonus;
+  }
+
+  /**
    * Pip, the beginner bot. Looks only two plies ahead (its move and your reply),
    * adds a dose of "personality" noise and sometimes misses the best idea entirely.
    * Plays roughly like a club newcomer: it grabs loose pieces and spots mate in one,
@@ -228,7 +247,7 @@
     var mates = scored.filter(function (x) { return x.s > MATE - 100; });
     if (mates.length && Math.random() < 0.85) return slim(pick(mates).m);
 
-    for (var j = 0; j < scored.length; j++) scored[j].n = scored[j].s + gauss() * 45;
+    for (var j = 0; j < scored.length; j++) scored[j].n = scored[j].s + style(g, scored[j].m) + gauss() * 40;
     scored.sort(function (a, b) { return b.n - a.n; });
     var r = Math.random();
     if (r < 0.12) {
